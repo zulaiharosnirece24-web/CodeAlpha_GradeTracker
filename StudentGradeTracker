@@ -1,0 +1,62 @@
+import java.util.*;
+
+class Pupil {
+    String pupilName;
+    double score;
+
+    Pupil(String pupilName, double score) {
+        this.pupilName = pupilName;
+        this.score = score;
+    }
+}
+
+public class MarksManager {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        ArrayList<Pupil> pupilList = new ArrayList<>();
+
+        System.out.print("Enter number of students: ");
+        int totalStudents = input.nextInt();
+        input.nextLine();
+
+        for (int i = 0; i < totalStudents; i++) {
+            System.out.print("Enter student name: ");
+            String sName = input.nextLine();
+
+            System.out.print("Enter marks: ");
+            double sMarks = input.nextDouble();
+            input.nextLine();
+
+            if (sMarks < 0 || sMarks > 100) {
+                System.out.println("Invalid marks!");
+                i--;
+                continue;
+            }
+
+            pupilList.add(new Pupil(sName, sMarks));
+        }
+
+        double sum = 0;
+        double maxMarks = pupilList.get(0).score;
+        double minMarks = pupilList.get(0).score;
+
+        System.out.println("\n--- Student Report ---");
+
+        for (Pupil p : pupilList) {
+            System.out.println(p.pupilName + " : " + p.score);
+            sum += p.score;
+
+            if (p.score > maxMarks)
+                maxMarks = p.score;
+
+            if (p.score < minMarks)
+                minMarks = p.score;
+        }
+
+        System.out.println("Average: " + sum / totalStudents);
+        System.out.println("Highest: " + maxMarks);
+        System.out.println("Lowest: " + minMarks);
+
+        input.close();
+    }
+}
